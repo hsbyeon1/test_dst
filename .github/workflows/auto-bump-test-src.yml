@@ -1,0 +1,33 @@
+name: Auto-bump test_src
+
+on:
+  repository_dispatch:
+    types: [test_src_updated]
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GH_PAT_FOR_BUMP }}
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Update test_src
+        run: |
+          # Configure git to use the PAT for the private test_src repo
+          git config --global url."https://x-access-token:${{ secrets.GH_PAT_FOR_BUMP }}@github.com/".insteadOf "https://github.com/"
+
+          uv lock --upgrade-package test_src
+
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GH_PAT_FOR_BUMP }}
+          commit-message: "chore(deps): bump test_src"
+          title: "chore(deps): bump test_src"
+          body: "This is an automated update triggered by a merge in test_src/main."
+          branch: "automation/bump-test_src"
+          delete-branch: true

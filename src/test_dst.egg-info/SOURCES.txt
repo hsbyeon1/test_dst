@@ -1,0 +1,9 @@
+pyproject.toml
+src/__init__.py
+src/test_dst/__init__.py
+src/test_dst/foo.py
+src/test_dst.egg-info/PKG-INFO
+src/test_dst.egg-info/SOURCES.txt
+src/test_dst.egg-info/dependency_links.txt
+src/test_dst.egg-info/requires.txt
+src/test_dst.egg-info/top_level.txt
