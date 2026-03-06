@@ -1,4 +1,6 @@
 pyproject.toml
+uv.lock
+.github/workflows/auto-bump-test-src.yml
 src/__init__.py
 src/test_dst/__init__.py
 src/test_dst/foo.py
